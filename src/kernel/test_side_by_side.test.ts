@@ -8,17 +8,7 @@
  *    end at the pane boundary) is preserved literally in the TS snapshots. OCaml's
  *    [%expect] blocks strip these trailing spaces from display, but the actual
  *    byte stream from [output_to_string_side_by_side] in both implementations
- *    matches character-for-character.
- *
- *  Known unresolved divergence:
- *  - "test move (no colors)" — when a moved block in [prev] is surrounded by
- *    blank lines that should pair with blank lines around the corresponding
- *    [next] move target, the TS implementation leaves singleton [Prev]/[Next]
- *    blank-line ranges between paragraphs after [find_moves], whereas OCaml
- *    merges them into [Same] ranges. This manifests as extra " 9 -|" / "22 +|"
- *    lines in the side-by-side rendering. Likely root cause in either
- *    [find_moves] (trimming the edges of the moved block) or in the patience
- *    diff alignment around the move. Flagged for follow-up. */
+ *    matches character-for-character. */
 
 import { describe, expect, it } from "vitest";
 import * as AnsiText from "../ansi_text/ansi_text.js";
@@ -951,7 +941,6 @@ tortor, hendrerit nec eleifend et, dapibus sed dolor.
            ingilla fringilla                                        │     ingilla fringilla
        8   tortor vel finibus. Sed vel tortor pulvinar, fermentum qu│ 8   tortor vel finibus. Sed vel tortor pulvinar, fermentum qu
            am non, blandit lorem.                                   │     am non, blandit lorem.
-       9 -|                                                         │
                                                                     │ 9 >|
                                                                     │10 >|Cras non semper ante. Vivamus non nulla scelerisque, ferm
                                                                     │     entum sem at, laoreet
@@ -975,7 +964,7 @@ tortor, hendrerit nec eleifend et, dapibus sed dolor.
                                                                     │     . Ut scelerisque
                                                                     │20 >|condimentum augue, eget bibendum augue lacinia in.
                                                                     │21 +|
-                                                                    │22 +|
+       9                                                            │22
       10   Maecenas ac elit turpis. Nam ex turpis, ullamcorper et ul│23   Maecenas ac elit turpis. Nam ex turpis, ullamcorper et ul
            tricies eu, pretium et                                   │     tricies eu, pretium et
       11   elit. Duis bibendum aliquet quam et tempor. Donec quis da│24   elit. Duis bibendum aliquet quam et tempor. Donec quis da
@@ -1061,7 +1050,6 @@ tortor, hendrerit nec eleifend et, dapibus sed dolor.
        6   placerat a. Praesent hendrerit euismod sem nec facilisis.│ 6   placerat a. Praesent hendrerit euismod sem nec facilisis.
        7   sagittis massa blandit, et dictum lectus lobortis. Sed fr│ 7   sagittis massa blandit, et dictum lectus lobortis. Sed fr
        8   tortor vel finibus. Sed vel tortor pulvinar, fermentum qu│ 8   tortor vel finibus. Sed vel tortor pulvinar, fermentum qu
-       9 -|                                                         │
                                                                     │ 9 >|
                                                                     │10 >|Cras non semper ante. Vivamus non nulla scelerisque, ferm
                                                                     │11 >|est. Sed convallis, magna sit amet maximus sollicitudin, 
@@ -1075,7 +1063,7 @@ tortor, hendrerit nec eleifend et, dapibus sed dolor.
                                                                     │19 >|Ut venenatis cursus diam, vel dictum augue interdum vitae
                                                                     │20 >|condimentum augue, eget bibendum augue lacinia in.
                                                                     │21 +|
-                                                                    │22 +|
+       9                                                            │22
       10   Maecenas ac elit turpis. Nam ex turpis, ullamcorper et ul│23   Maecenas ac elit turpis. Nam ex turpis, ullamcorper et ul
       11   elit. Duis bibendum aliquet quam et tempor. Donec quis da│24   elit. Duis bibendum aliquet quam et tempor. Donec quis da
       12   eget pellentesque nisi. Nulla vestibulum orci quis dui la│25   eget pellentesque nisi. Nulla vestibulum orci quis dui la
@@ -1424,7 +1412,6 @@ let next i =
        1                                                            │ 1
        2   open! Core                                               │ 2   open! Core
        3   open! Async                                              │ 3   open! Async
-       4 -|                                                         │
                                                                     │ 4 >|
                                                                     │ 5 >|let prompt_renamed ~input =
                                                                     │ 6 >|    [%string
@@ -1432,7 +1419,7 @@ let next i =
                                                                     │ 8 >|    Please enter the magic passphrase %{input}
                                                                     │ 9 >|    |\\}]
                                                                     │10 >|;;
-                                                                    │11 +|
+       4                                                            │11
        5   let list =                                               │12   let list =
        6       [ "This"                                             │13       [ "This"
        7       ; "is"                                               │14       ; "is"
@@ -1458,7 +1445,6 @@ let next i =
        1                                                            │ 1
        2   open! Core                                               │ 2   open! Core
        3   open! Async                                              │ 3   open! Async
-       4 -|                                                         │
                                                                     │ 4 >|
                                                                     │ 5 >|let prompt_renamed ~input =
                                                                     │ 6 >|    [%string
@@ -1466,7 +1452,7 @@ let next i =
                                                                     │ 8 >|    Please enter the magic passphrase %{input}
                                                                     │ 9 >|    |\\}]
                                                                     │10 >|;;
-                                                                    │11 +|
+       4                                                            │11
        5   let list =                                               │12   let list =
        6       [ "This"                                             │13       [ "This"
        7       ; "is"                                               │14       ; "is"
@@ -1493,7 +1479,6 @@ let next i =
        1                                                            │ 1
        2   open! Core                                               │ 2   open! Core
        3   open! Async                                              │ 3   open! Async
-       4 (+bold fg:red)-|(-weight fg:default)(fg:red)(fg:default)(fg:red)(fg:default)                                                         │
                                                                     │ 4 (+bold fg:cyan)>|(-weight fg:default)(fg:cyan)(fg:default)(fg:cyan)(fg:default)
                                                                     │ 5 (+bold fg:cyan)>|(-weight fg:default)(fg:cyan)(fg:default)(fg:cyan)let prompt(fg:default)(fg:green)_renamed(fg:default)(fg:cyan) ~input =(fg:default)
                                                                     │ 6 (+bold fg:cyan)>|(-weight fg:default)(fg:cyan)(fg:default)(fg:cyan)    [%string(fg:default)
@@ -1501,7 +1486,7 @@ let next i =
                                                                     │ 8 (+bold fg:cyan)>|(-weight fg:default)(fg:cyan)(fg:default)(fg:cyan)    Please enter the magic passphrase %{input}(fg:default)
                                                                     │ 9 (+bold fg:cyan)>|(-weight fg:default)(fg:cyan)(fg:default)(fg:cyan)    |\\}](fg:default)
                                                                     │10 (+bold fg:cyan)>|(-weight fg:default)(fg:cyan)(fg:default)(fg:cyan);;(fg:default)
-                                                                    │11 (+bold fg:green)+|(-weight fg:default)(fg:green)(fg:default)(fg:green)(fg:default)
+       4                                                            │11
        5   let list =                                               │12   let list =
        6       [ "This"                                             │13       [ "This"
        7       ; "is"                                               │14       ; "is"
@@ -1527,7 +1512,6 @@ let next i =
        1                                                            │ 1
        2   open! Core                                               │ 2   open! Core
        3   open! Async                                              │ 3   open! Async
-       4 (+bold fg:red)-|(-weight fg:default)(fg:red)(fg:default)(fg:red)(fg:default)                                                         │
                                                                     │ 4 (+bold fg:cyan)>|(-weight fg:default)(fg:cyan)(fg:default)(fg:cyan)(fg:default)
                                                                     │ 5 (+bold fg:cyan)>|(-weight fg:default)(fg:cyan)(fg:default)(fg:cyan)let prompt(fg:default)(fg:green)_renamed(fg:default)(fg:cyan) ~input =(fg:default)
                                                                     │ 6 (+bold fg:cyan)>|(-weight fg:default)(fg:cyan)(fg:default)(fg:cyan)    [%string(fg:default)
@@ -1535,7 +1519,7 @@ let next i =
                                                                     │ 8 (+bold fg:cyan)>|(-weight fg:default)(fg:cyan)(fg:default)(fg:cyan)    Please enter the magic passphrase %{input}(fg:default)
                                                                     │ 9 (+bold fg:cyan)>|(-weight fg:default)(fg:cyan)(fg:default)(fg:cyan)    |\\}](fg:default)
                                                                     │10 (+bold fg:cyan)>|(-weight fg:default)(fg:cyan)(fg:default)(fg:cyan);;(fg:default)
-                                                                    │11 (+bold fg:green)+|(-weight fg:default)(fg:green)(fg:default)(fg:green)(fg:default)
+       4                                                            │11
        5   let list =                                               │12   let list =
        6       [ "This"                                             │13       [ "This"
        7       ; "is"                                               │14       ; "is"

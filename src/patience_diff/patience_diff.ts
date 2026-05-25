@@ -468,38 +468,41 @@ function combineEqualities<Elt>(
   let pending = ms[0]!;
   let ans: MatchingBlock[] = [];
   for (let idx = 1; idx < ms.length; idx++) {
-    let block = ms[idx]!;
-    let newBlock = block;
-    // Loop: try to shrink pending and grow newBlock leftward.
-    while (pending.length !== 0) {
+    const block = ms[idx]!;
+    // Try to shrink [pending] and grow [newBlock] leftward. Use [trialPending] /
+    // [trialNewBlock] for the in-progress shrink so we can fall back to the original
+    // [pending] / [block] if the shrink doesn't reduce pending to <= 1 element.
+    let trialPending = pending;
+    let trialNewBlock = block;
+    while (trialPending.length !== 0) {
       const advanceInPrev =
         ops.compare(
-          prev[pending.prevStart + pending.length - 1]!,
-          prev[newBlock.prevStart - 1]!,
+          prev[trialPending.prevStart + trialPending.length - 1]!,
+          prev[trialNewBlock.prevStart - 1]!,
         ) === 0;
       const advanceInNext =
         ops.compare(
-          next[pending.nextStart + pending.length - 1]!,
-          next[newBlock.nextStart - 1]!,
+          next[trialPending.nextStart + trialPending.length - 1]!,
+          next[trialNewBlock.nextStart - 1]!,
         ) === 0;
       if (advanceInPrev && advanceInNext) {
-        pending = {
-          prevStart: pending.prevStart,
-          nextStart: pending.nextStart,
-          length: pending.length - 1,
+        trialPending = {
+          prevStart: trialPending.prevStart,
+          nextStart: trialPending.nextStart,
+          length: trialPending.length - 1,
         };
-        newBlock = {
-          prevStart: newBlock.prevStart - 1,
-          nextStart: newBlock.nextStart - 1,
-          length: newBlock.length + 1,
+        trialNewBlock = {
+          prevStart: trialNewBlock.prevStart - 1,
+          nextStart: trialNewBlock.nextStart - 1,
+          length: trialNewBlock.length + 1,
         };
       } else {
         break;
       }
     }
-    if (pending.length === 0 || pending.length === 1) {
-      if (pending.length !== 0) ans.push(pending);
-      pending = newBlock;
+    if (trialPending.length === 0 || trialPending.length === 1) {
+      if (trialPending.length !== 0) ans.push(trialPending);
+      pending = trialNewBlock;
     } else {
       ans.push(pending);
       pending = block;

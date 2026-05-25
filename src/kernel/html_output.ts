@@ -137,6 +137,21 @@ export const makeApplyRule = (text: string, args: RuleApplyArgs): string => {
   );
 };
 
+/** Format a [Date] as OCaml's [Time_float.to_string_utc] does:
+ *  "YYYY-MM-DD HH:MM:SS.NNNNNNZ" (space separator, 6-digit microseconds, trailing Z).
+ *  JS [Date] only has millisecond precision, so the last 3 digits are always "000". */
+const toStringUtc = (d: Date): string => {
+  const pad = (n: number, w: number): string => n.toString().padStart(w, "0");
+  const year = pad(d.getUTCFullYear(), 4);
+  const month = pad(d.getUTCMonth() + 1, 2);
+  const day = pad(d.getUTCDate(), 2);
+  const hour = pad(d.getUTCHours(), 2);
+  const minute = pad(d.getUTCMinutes(), 2);
+  const second = pad(d.getUTCSeconds(), 2);
+  const microseconds = pad(d.getUTCMilliseconds() * 1000, 6);
+  return `${year}-${month}-${day} ${hour}:${minute}:${second}.${microseconds}Z`;
+};
+
 const printHeader = (
   mtime: Mtime,
   args: {
@@ -148,7 +163,7 @@ const printHeader = (
   const [prevFile, nextFile] = args.fileNames;
   const getTime = (f: FileName.FileName): string => {
     const r = mtime.mtime(f);
-    if (isOk(r)) return r.value.toISOString();
+    if (isOk(r)) return toStringUtc(r.value);
     return "";
   };
   const printLine = (

@@ -43,9 +43,12 @@ describe("binary files", () => {
       next,
       extraFlags: ["-location-style", "omake"],
     });
-    // Drift: OCaml's [system] helper inserts a blank line between command
-    // output and the trailing "Unclean exit" message; TS does not. Snapshot
-    // reflects current TS behavior.
+    // Not-a-bug drift: OCaml's [Expect_test_helpers.system] helper inserts
+    // a blank line after a child-process exit when the child's output doesn't
+    // already end with one. The patdiff CLI itself produces only
+    // [binary files differ\n] -- the blank line in OCaml's snapshot is from
+    // its test harness, not from patdiff. TS's test helper appends the
+    // [Unclean exit] line directly, with no blank.
     expect(out).toMatchInlineSnapshot(`
       "File "prev/file", line 1, characters 0-1:
         File "next/file"
