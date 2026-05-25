@@ -6,7 +6,7 @@ import * as os from "node:os";
 import * as path from "node:path";
 import { fileURLToPath } from "node:url";
 
-import * as AnsiText from "../../src/ansi_text/ansi_text.js";
+import * as AnsiText from "../../src/ansi-text/ansi-text.js";
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 export const repoRoot = path.resolve(here, "..", "..");

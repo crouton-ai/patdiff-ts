@@ -1,6 +1,6 @@
-import * as Color from "../ansi_text/color.js";
-import * as Attr from "../ansi_text/attr.js";
-import type { Hunk } from "../patience_diff/hunk.js";
+import * as Color from "../ansi-text/color.js";
+import * as Attr from "../ansi-text/attr.js";
+import type { Hunk } from "../patience-diff/hunk.js";
 
 export { Color };
 export { Attr };

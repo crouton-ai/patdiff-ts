@@ -8,8 +8,8 @@ import * as fs from "node:fs";
 import * as os from "node:os";
 import * as path from "node:path";
 
-import * as Color from "../ansi_text/color.js";
-import * as Attr from "../ansi_text/attr.js";
+import * as Color from "../ansi-text/color.js";
+import * as Attr from "../ansi-text/attr.js";
 import {
   createExn,
   defaultConfiguration,

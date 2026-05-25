@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import * as Format from "./format.js";
-import * as Color from "../ansi_text/color.js";
-import * as Attr from "../ansi_text/attr.js";
+import * as Color from "../ansi-text/color.js";
+import * as Attr from "../ansi-text/attr.js";
 
 describe("Format.Rule", () => {
   it("blank is empty styles and blank pre/suf", () => {

@@ -8,7 +8,7 @@
  *  result through [visualize(minimize(...))]. This mirrors the OCaml pipeline
  *  without needing to spawn subprocesses. */
 
-import * as AnsiText from "../../src/ansi_text/ansi_text.js";
+import * as AnsiText from "../../src/ansi-text/ansi-text.js";
 import * as Patdiff from "../../src/lib/patdiff.js";
 import * as Percent from "../../src/shared/percent.js";
 import type { Configuration } from "../../src/kernel/configuration.js";

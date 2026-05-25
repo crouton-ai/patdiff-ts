@@ -1,6 +1,6 @@
 import type { Hunks } from "./hunks.js";
 import type * as Format from "./format.js";
-import type { FileName } from "./file_name.js";
+import type { FileName } from "./file-name.js";
 
 export type Output = "Ansi" | "Ascii" | "Html";
 

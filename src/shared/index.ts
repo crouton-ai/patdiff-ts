@@ -17,7 +17,7 @@ export {
   splitLines,
   strip,
   containsOnlyWhitespace,
-} from "./string_util.js";
+} from "./string-util.js";
 
 export { Percent } from "./percent.js";
 

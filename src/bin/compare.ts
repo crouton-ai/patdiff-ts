@@ -8,12 +8,12 @@ import * as path from "node:path";
 
 import { Configuration, CompareCore, Format } from "../lib/patdiff.js";
 import type { Output } from "../kernel/output.js";
-import type { FileFilter } from "../lib/compare_core.js";
+import type { FileFilter } from "../lib/compare-core.js";
 import * as Percent from "../shared/percent.js";
 
-import * as MakeConfig from "./make_config.js";
+import * as MakeConfig from "./make-config.js";
 import * as Readme from "./readme.js";
-import * as WrapOrTruncate from "./wrap_or_truncate.js";
+import * as WrapOrTruncate from "./wrap-or-truncate.js";
 import {
   parseArgs,
   getNoArg,
@@ -22,7 +22,7 @@ import {
   getString,
   getStringList,
   type FlagDef,
-} from "./parse_args.js";
+} from "./parse-args.js";
 
 // ----- flag definitions ----------------------------------------------------
 

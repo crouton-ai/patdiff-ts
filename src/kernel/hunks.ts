@@ -1,4 +1,4 @@
-import type { Hunk } from "../patience_diff/hunk.js";
+import type { Hunk } from "../patience-diff/hunk.js";
 
 export type Hunks = readonly Hunk<string>[];
 

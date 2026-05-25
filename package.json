@@ -12,20 +12,20 @@
       "import": "./dist/lib/patdiff.js"
     },
     "./kernel": {
-      "types": "./dist/kernel/patdiff_kernel.d.ts",
-      "import": "./dist/kernel/patdiff_kernel.js"
+      "types": "./dist/kernel/patdiff-kernel.d.ts",
+      "import": "./dist/kernel/patdiff-kernel.js"
     },
     "./patience-diff": {
-      "types": "./dist/patience_diff/patience_diff.d.ts",
-      "import": "./dist/patience_diff/patience_diff.js"
+      "types": "./dist/patience-diff/patience-diff.d.ts",
+      "import": "./dist/patience-diff/patience-diff.js"
     },
     "./ansi-text": {
-      "types": "./dist/ansi_text/ansi_text.d.ts",
-      "import": "./dist/ansi_text/ansi_text.js"
+      "types": "./dist/ansi-text/ansi-text.d.ts",
+      "import": "./dist/ansi-text/ansi-text.js"
     },
     "./expect-test": {
-      "types": "./dist/expect_test_patdiff/expect_test_patdiff.d.ts",
-      "import": "./dist/expect_test_patdiff/expect_test_patdiff.js"
+      "types": "./dist/expect-test-patdiff/expect-test-patdiff.d.ts",
+      "import": "./dist/expect-test-patdiff/expect-test-patdiff.js"
     }
   },
   "bin": {
