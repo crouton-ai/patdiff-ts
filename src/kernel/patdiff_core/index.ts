@@ -109,10 +109,12 @@ export const make = (impls: OutputImpls): PatdiffCoreS => {
   const buildUnified: PatdiffCoreS["buildUnified"] = (args) =>
     runBuildUnified({
       rules: args.rules,
-      output: args.output,
       outputImpl: impls.implementation(args.output),
       hunks: args.hunks,
     });
+
+  const computeSideBySideWidth = (widthOverride?: number): number =>
+    outputWidth(widthOverride !== undefined ? { widthOverride } : undefined);
 
   const buildSideBySide: PatdiffCoreS["buildSideBySide"] = (args) =>
     SideBySide.build({
@@ -127,6 +129,7 @@ export const make = (impls: OutputImpls): PatdiffCoreS => {
       output: args.output,
       outputImpl: impls.implementation(args.output),
       hunks: args.hunks,
+      computeWidth: computeSideBySideWidth,
     });
 
   const printUnified: PatdiffCoreS["printUnified"] = (args) => {
@@ -135,7 +138,6 @@ export const make = (impls: OutputImpls): PatdiffCoreS => {
       printGlobalHeader: true,
       fileNames: args.fileNames,
       rules: args.rules,
-      output: args.output,
       outputImpl: impls.implementation(args.output),
       print: (s) => lines.push(s),
       locationStyle: args.locationStyle,
@@ -156,6 +158,7 @@ export const make = (impls: OutputImpls): PatdiffCoreS => {
       outputImpl: impls.implementation(args.output),
       print: (s) => process.stdout.write(s + "\n"),
       hunks: args.hunks,
+      computeWidth: computeSideBySideWidth,
     });
   };
 
@@ -165,7 +168,6 @@ export const make = (impls: OutputImpls): PatdiffCoreS => {
       printGlobalHeader: args.printGlobalHeader ?? false,
       fileNames: args.fileNames,
       rules: args.rules,
-      output: args.output,
       outputImpl: impls.implementation(args.output),
       print: (s) => lines.push(s),
       locationStyle: args.locationStyle,
@@ -187,6 +189,7 @@ export const make = (impls: OutputImpls): PatdiffCoreS => {
       output: args.output,
       outputImpl: impls.implementation(args.output),
       hunks: args.hunks,
+      computeWidth: computeSideBySideWidth,
     });
 
   const patdiff: PatdiffCoreS["patdiff"] = (args) => {

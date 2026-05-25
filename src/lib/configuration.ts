@@ -1451,15 +1451,6 @@ export const lineUnifiedInMoveDefault: OnDiskLineRule = {
   prefix: { text: ">|", style: [bgStd("Yellow"), fgStd("Black")] },
 };
 
-const hunkDefault: OnDiskRule = {
-  prefix: { text: "@|", style: [bgBright("Black"), fgStd("Black")] },
-  suffix: {
-    text: " ============================================================",
-    style: [],
-  },
-  style: [Attr.Bold],
-};
-
 // ----- defaultString -------------------------------------------------------
 
 export const defaultString = ((): string => {

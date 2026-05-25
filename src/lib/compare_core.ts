@@ -11,9 +11,7 @@ import * as ComparisonResult from "../kernel/comparison_result.js";
 import type { Configuration } from "../kernel/configuration.js";
 import * as FileHelpers from "../kernel/file_helpers.js";
 import * as FileName from "../kernel/file_name.js";
-import type { Hunk } from "../patience_diff/hunk.js";
 import type { Hunks } from "../kernel/hunks.js";
-import type { StructuredLine } from "../kernel/patdiff_core_intf.js";
 
 import { withNodeIo } from "./patdiff_core.js";
 
@@ -57,10 +55,7 @@ export const compareFiles = (args: {
         next: nextLines,
       });
       if (cl.kind === "Hunks") return { kind: "Hunks", hunks: cl.hunks };
-      return {
-        kind: "StructuredHunks",
-        hunks: cl.hunks as readonly Hunk<readonly StructuredLine[]>[],
-      };
+      return { kind: "StructuredHunks", hunks: cl.hunks };
     },
   });
 };

@@ -141,6 +141,9 @@ export namespace Rules {
     lineUnifiedInMove: lineUnifiedRule(true),
   });
 
+  /** Mirrors OCaml [Format.Rules.default]: a minimal, library-default palette
+   *  (e.g. [line_same = unstyled_prefix "  "]). The CLI uses the richer
+   *  [Configuration.default.rules], which mirrors OCaml [Configuration.default.rules]. */
   export const defaultRules: T = defaultWithColorPalette(
     ColorPalette.defaultPalette,
   );

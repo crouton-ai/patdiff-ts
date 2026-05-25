@@ -229,8 +229,8 @@ const recoverRanges = (
 const doTolerance = (
   hunks: readonly Hunk<string>[],
   equal: (a: StringWithFloats, b: StringWithFloats) => boolean,
-): Hunk<string>[] =>
-  Hunks.concatMapRanges(hunks as Hunk<string>[], (range): Range<string>[] => {
+): readonly Hunk<string>[] =>
+  Hunks.concatMapRanges(hunks, (range): Range<string>[] => {
     switch (range.kind) {
       case "same":
       case "prev":
@@ -416,7 +416,7 @@ export const apply = (
   hunks: readonly Hunk<string>[],
   tolerance: Percent,
   context: number,
-): Hunk<string>[] => {
+): readonly Hunk<string>[] => {
   const eq = closeEnough(tolerance);
   const toler = doTolerance(hunks, eq);
   return toler.flatMap((h) => enforce(context, h));

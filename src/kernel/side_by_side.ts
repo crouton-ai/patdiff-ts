@@ -363,11 +363,9 @@ export const hunksToLines = (
 
   // Moves may have been refined; remember the next parts so we can rewrite the prev
   // part of the move with the refinement we found.
-  const nextsByMoveId = new Map<MoveId, Hunk<readonly StructuredLine[]>["ranges"]>();
-  const recordNextMove = (
-    moveId: MoveId,
-    range: Hunk<readonly StructuredLine[]>["ranges"][number],
-  ): void => {
+  type RangeForLine = Hunk<readonly StructuredLine[]>["ranges"][number];
+  const nextsByMoveId = new Map<MoveId, RangeForLine[]>();
+  const recordNextMove = (moveId: MoveId, range: RangeForLine): void => {
     const existing = nextsByMoveId.get(moveId);
     if (existing === undefined) {
       nextsByMoveId.set(moveId, [range]);
@@ -587,7 +585,9 @@ const makeDivider = (output: Output): string => {
 
 const defaultDoubleColumnWidth = 121;
 
-const computeWidth = (widthOverride?: number): number => {
+/** Default [computeWidth]: no console-width detection; matches OCaml when
+ *  [Output_impls.console_width] returns [Error _]. */
+const defaultComputeWidth = (widthOverride?: number): number => {
   if (widthOverride !== undefined) return widthOverride;
   return defaultDoubleColumnWidth;
 };
@@ -741,6 +741,9 @@ export type BuildArgs = {
   readonly output: Output;
   readonly outputImpl: OutputS;
   readonly hunks: StructuredHunks;
+  /** Computes the total side-by-side width given an optional [widthOverride].
+   *  When absent, falls back to the OCaml [Error _] branch: [defaultDoubleColumnWidth]. */
+  readonly computeWidth?: (widthOverride?: number) => number;
 };
 
 /** Build side-by-side rendered lines for each hunk. */
@@ -748,6 +751,7 @@ export const build = (
   args: BuildArgs,
 ): readonly (readonly (readonly [string, string])[])[] => {
   const includeLineNumbers = args.includeLineNumbers ?? true;
+  const computeWidth = args.computeWidth ?? defaultComputeWidth;
   const totalWidth = computeWidth(args.widthOverride);
   // Reserve one character for the center divider.
   let paneCols = Math.floor((totalWidth - 1) / 2);
@@ -823,9 +827,11 @@ export type PrintArgs = {
   readonly outputImpl: OutputS;
   readonly print: (s: string) => void;
   readonly hunks: StructuredHunks;
+  readonly computeWidth?: (widthOverride?: number) => number;
 };
 
 export const print = (args: PrintArgs): void => {
+  const computeWidth = args.computeWidth ?? defaultComputeWidth;
   const insertFilenames = (): void => {
     if (args.fileNames === undefined) return;
     const [prevFile, nextFile] = args.fileNames;
@@ -857,6 +863,7 @@ export const print = (args: PrintArgs): void => {
     output: args.output,
     outputImpl: args.outputImpl,
     hunks: args.hunks,
+    computeWidth,
   });
   for (const block of blocks) {
     for (const [left, right] of block) {
@@ -876,9 +883,11 @@ export type OutputToStringArgs = {
   readonly output: Output;
   readonly outputImpl: OutputS;
   readonly hunks: StructuredHunks;
+  readonly computeWidth?: (widthOverride?: number) => number;
 };
 
 export const outputToString = (args: OutputToStringArgs): string => {
+  const computeWidth = args.computeWidth ?? defaultComputeWidth;
   const [prevFile, nextFile] = args.fileNames;
   const lineNumWidth = String(maxLineNumber(args.hunks)).length + 1;
   const totalWidth = computeWidth(args.widthOverride);
@@ -901,6 +910,7 @@ export const outputToString = (args: OutputToStringArgs): string => {
     output: args.output,
     outputImpl: args.outputImpl,
     hunks: args.hunks,
+    computeWidth,
   });
   const middleDivider = makeDivider(args.output);
   const bodyLines: string[] = [];

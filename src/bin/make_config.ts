@@ -31,10 +31,6 @@ export const main = async (filename: string): Promise<void> => {
     process.stdout.write("Configuration file not written!\n");
     process.exit(1);
   }
-  try {
-    Configuration.saveDefault({ filename });
-    process.stdout.write(`Default configuration written to ${filename}\n`);
-  } catch (e) {
-    throw new Error(`Error: ${(e as Error).message}`);
-  }
+  Configuration.saveDefault({ filename });
+  process.stdout.write(`Default configuration written to ${filename}\n`);
 };

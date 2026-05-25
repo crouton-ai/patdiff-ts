@@ -13,7 +13,7 @@ import * as FileName from "./file_name.js";
 import * as FloatTolerance from "./float_tolerance.js";
 import type { Hunks } from "./hunks.js";
 import * as PatdiffCore from "./patdiff_core.js";
-import type { PatdiffCoreS, StructuredLine } from "./patdiff_core_intf.js";
+import type { PatdiffCoreS } from "./patdiff_core_intf.js";
 import { splitLines } from "../shared/string_util.js";
 
 /** Build a [CompareCoreS] backed by the given [PatdiffCoreS] implementation. */
@@ -100,10 +100,7 @@ export const make = (patdiffCore: PatdiffCoreS): CompareCoreS => {
           next: lines(n),
         });
         if (cl.kind === "Hunks") return { kind: "Hunks", hunks: cl.hunks };
-        return {
-          kind: "StructuredHunks",
-          hunks: cl.hunks as readonly Hunk<readonly StructuredLine[]>[],
-        };
+        return { kind: "StructuredHunks", hunks: cl.hunks };
       },
     });
     if (ComparisonResult.hasNoDiff(result)) return { kind: "Same" };

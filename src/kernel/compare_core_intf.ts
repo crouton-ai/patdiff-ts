@@ -1,18 +1,19 @@
 import type { Hunk } from "../patience_diff/hunk.js";
 import type { Configuration } from "./configuration.js";
 import type { DiffInput } from "./diff_input.js";
+import type { StructuredHunks } from "./patdiff_core_intf.js";
+
+export type { StructuredHunks, StructuredLine } from "./patdiff_core_intf.js";
 
 export type DiffResult =
   | { readonly kind: "Different"; readonly value: string }
   | { readonly kind: "Same" };
 
-export type StructuredLine = readonly ["Next" | "Prev" | "Same", string];
-
 export type CompareLinesResult =
   | { readonly kind: "Hunks"; readonly hunks: readonly Hunk<string>[] }
   | {
       readonly kind: "StructuredHunks";
-      readonly hunks: readonly Hunk<readonly StructuredLine[]>[];
+      readonly hunks: StructuredHunks;
     };
 
 export type CompareCoreS = {

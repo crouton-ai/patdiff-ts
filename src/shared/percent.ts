@@ -11,11 +11,6 @@ export const toMult = (p: Percent): number => p as number;
 export const toPercentage = (p: Percent): number => (p as number) * 100;
 export const toBp = (p: Percent): number => (p as number) * 10000;
 
-const formatNumber = (n: number): string => {
-  if (Number.isInteger(n)) return n.toString();
-  return n.toString();
-};
-
 /**
  * Mirrors sexplib's `Percent.t` printing: chooses the unit that yields the
  * "nicest" representation. Order of preference: bp if value <1%, % if <100x,
@@ -25,9 +20,9 @@ export const toString = (p: Percent): string => {
   const m = p as number;
   if (m === 0) return "0x";
   const abs = Math.abs(m);
-  if (abs < 0.01) return `${formatNumber(m * 10000)}bp`;
-  if (abs < 1) return `${formatNumber(m * 100)}%`;
-  return `${formatNumber(m)}x`;
+  if (abs < 0.01) return `${m * 10000}bp`;
+  if (abs < 1) return `${m * 100}%`;
+  return `${m}x`;
 };
 
 export const parse = (s: string): Percent => {

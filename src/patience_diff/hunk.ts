@@ -8,11 +8,11 @@ import { Range } from "./range.js";
     Furthermore, a diff is essentially a list of hunks. The simplest case is a diff with
     infinite context, consisting of exactly one hunk. */
 export type Hunk<T> = {
-  prevStart: number;
-  prevSize: number;
-  nextStart: number;
-  nextSize: number;
-  ranges: Range<T>[];
+  readonly prevStart: number;
+  readonly prevSize: number;
+  readonly nextStart: number;
+  readonly nextSize: number;
+  readonly ranges: readonly Range<T>[];
 };
 
 export const Hunk = {

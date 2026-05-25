@@ -42,11 +42,11 @@ git config --global diff.external $(command -v patdiff-git-wrapper)
 ## Library
 
 ```ts
-import { Patdiff } from "patdiff";
+import * as Patdiff from "patdiff";
 
 const result = Patdiff.PatdiffCore.withoutUnix.patdiff({
-  prev: { kind: "string", content: "old\ntext\n" },
-  next: { kind: "string", content: "new\ntext\n" },
+  prev: { name: "old", text: "old\ntext\n" },
+  next: { name: "new", text: "new\ntext\n" },
 });
 console.log(result);
 ```

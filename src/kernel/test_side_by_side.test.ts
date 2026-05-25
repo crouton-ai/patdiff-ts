@@ -27,7 +27,11 @@ const wordBigEnough = 3;
 
 const buildPatdiff = (terminalWidth: number) =>
   make({
-    consoleWidth: () => ok(terminalWidth),
+    // Report a console width one larger than [terminalWidth] so that, when the
+    // caller passes [widthOverride = terminalWidth], OCaml's production [output_width]
+    // does *not* subtract one (the guard [override >= console] is false). This
+    // reproduces OCaml's test-mode ([am_running_test = true]) output.
+    consoleWidth: () => ok(terminalWidth + 1),
     implementation: (t: Output): OutputS => {
       switch (t) {
         case "Ansi":
@@ -76,9 +80,14 @@ const formatTest = (args: {
   const divider =
     "-".repeat(half) + "│" + "-".repeat(half);
 
+  // OCaml's test mode (am_running_test = true) suppresses the [override - 1]
+  // subtraction in [output_width]. TS doesn't have an [am_running_test] flag, so
+  // we pass [widthOverride < consoleWidth] to defeat the production subtraction
+  // and reproduce OCaml's test-mode output verbatim.
+  const widthOverride = terminalWidth;
   const renderBlock = (handleColors: (s: string) => string): string => {
     const wrapped = patdiff.outputToStringSideBySide({
-      widthOverride: terminalWidth,
+      widthOverride,
       fileNames: [FileName.fake("before"), FileName.fake("after")],
       rules,
       wrapOrTruncate: "wrap",
@@ -86,7 +95,7 @@ const formatTest = (args: {
       hunks: refined,
     });
     const truncated = patdiff.outputToStringSideBySide({
-      widthOverride: terminalWidth,
+      widthOverride,
       fileNames: [FileName.fake("before"), FileName.fake("after")],
       rules,
       wrapOrTruncate: "truncate",

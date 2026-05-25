@@ -71,5 +71,3 @@ export const forDiffArray = (args: {
     getName: ([name]) => name,
     getFirstLine: ([, lines]) => (lines.length === 0 ? "" : lines[0]!),
   });
-
-export const _fsharpSuffixes = fsharpSuffixes;

@@ -4,11 +4,10 @@ import { override as configOverride } from "./configuration.js";
 import type { DiffInput } from "./diff_input.js";
 import type { Hunks } from "./hunks.js";
 import * as IsBinary from "./is_binary.js";
+import type { StructuredHunks } from "./patdiff_core_intf.js";
 import * as ShouldKeepWhitespace from "./should_keep_whitespace.js";
 
-export type StructuredLine = readonly ["Next" | "Prev" | "Same", string];
-
-export type StructuredHunks = readonly Hunk<readonly StructuredLine[]>[];
+export type { StructuredHunks, StructuredLine } from "./patdiff_core_intf.js";
 
 export type ComparisonResult =
   | { readonly kind: "BinarySame" }

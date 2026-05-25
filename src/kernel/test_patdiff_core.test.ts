@@ -114,6 +114,11 @@ describe("test_patdiff_core (default)", () => {
       [Percent.ofMult(0.01), "1.0", "1.005"],
       [Percent.ofMult(0.01), "1.0", "1.015"],
     ];
+    // Cosmetic drift: OCaml uses [List.iter ... print_endline] so the two
+    // no-diff iterations contribute one blank line each between the two real
+    // diffs (total: 2 blank lines). Joining with "\n\n" here gives 4 blank
+    // lines. Diff *content* matches OCaml byte-for-byte; only the
+    // inter-iteration spacing differs.
     const outputs = cases.map(([floatTolerance, oldText, newText]) =>
       patdiff({
         ...(floatTolerance !== undefined ? { floatTolerance } : {}),

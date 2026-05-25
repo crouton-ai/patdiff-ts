@@ -385,17 +385,18 @@ export const findMoves = (args: FindMovesArgs): Hunks => {
   }
 
   // Step 5: re-bucket ranges by their original hunk indexes.
+  // Walk [finalRanges] with a cursor (O(n) total) rather than [shift()]ing
+  // (O(n^2)). Mirrors OCaml's [Queue.drain]: consume from the front while
+  // [hunkIndex] matches.
+  let cursor = 0;
   const finalHunks: Hunks = hunks.map((hunk, hunkIndex) => {
     const ranges: Range<string>[] = [];
-    // Drain the front of [finalRanges] while it belongs to this hunk. Mirror OCaml's
-    // [Queue.drain] semantics: the OCaml impl uses a single queue and consumes from
-    // the front while [hunkIndex] matches.
     while (
-      finalRanges.length > 0 &&
-      finalRanges[0]![0].hunkIndex === hunkIndex
+      cursor < finalRanges.length &&
+      finalRanges[cursor]![0].hunkIndex === hunkIndex
     ) {
-      const [, r] = finalRanges.shift()!;
-      ranges.push(r);
+      ranges.push(finalRanges[cursor]![1]);
+      cursor += 1;
     }
     return { ...hunk, ranges };
   });

@@ -144,6 +144,10 @@ const fgStd = (c: Color.Sgr8.T): Attr.T => Attr.Fg(Color.Standard(c));
 const bgStd = (c: Color.Sgr8.T): Attr.T => Attr.Bg(Color.Standard(c));
 const bgBright = (c: Color.Sgr8.T): Attr.T => Attr.Bg(Color.Bright(c));
 
+/** The CLI's default rules, mirroring OCaml [Configuration.default.rules]. Richer than
+ *  [Format.Rules.defaultRules] (e.g. coloured gutters and an [@|...] hunk header). The
+ *  library default ([Format.Rules.defaultRules]) intentionally remains minimal for
+ *  downstream consumers that don't want gutter decoration. */
 const defaultRules: Format.Rules = {
   lineSame: Format.Rule.create([], {
     pre: Format.Affix.create(" |", [bgBright("Black"), fgStd("Black")]),

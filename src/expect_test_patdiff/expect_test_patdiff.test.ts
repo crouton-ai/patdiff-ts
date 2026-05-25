@@ -180,16 +180,17 @@ describe("printPatdiffS", () => {
 
   // The OCaml original here exercises [Sexp.to_string_hum]'s multi-line
   // layout. Our single-line [printSexp] produces a single long line, so the
-  // diff is also single-line. We assert that we get a non-empty diff and that
-  // it contains the expected sexp content - that is sufficient for the
-  // *diff behavior* check.
-  it("produces a non-empty diff for differing sexps", () => {
+  // diff is also single-line. We still snapshot the exact output for
+  // fidelity - both implementations produce a single-hunk replacement, and
+  // the line content is the canonical (single-line) sexp form.
+  it("produces a single-hunk replace diff for differing sexps", () => {
     printPatdiffS({}, sexp1, sexp2);
-    const out = capture.read();
-    expect(out).not.toBe("");
-    expect(out).toContain("=== DIFF HUNK ===");
-    expect(out).toContain("-|");
-    expect(out).toContain("+|");
+    expect(capture.read()).toMatchInlineSnapshot(`
+      "=== DIFF HUNK ===
+      -|(Node (left Leaf) (key one) (right (Node (left Leaf) (key two) (right (Node (left Leaf) (key three) (right Leaf))))))
+      +|(Node (left (Node (left (Node (left Leaf) (key one) (right Leaf))) (key two) (right Leaf))) (key three) (right Leaf))
+      "
+    `);
   });
 });
 
@@ -281,20 +282,23 @@ describe("diffPrinterS", () => {
     const m1 = intMapSexp(defaultEntries);
     const print = diffPrinterS({ context: 1 }, m1);
 
-    // The initial sexp is printed on the first line:
-    const initialOut = capture.read();
-    expect(initialOut.endsWith("\n")).toBe(true);
-    expect(initialOut).toContain("(1 100)");
-    expect(initialOut).toContain("(20 2000)");
+    // Initial seed print (single-line sexp due to documented drift from OCaml's
+    // multi-line [Sexp.to_string_hum]):
+    expect(capture.read()).toMatchInlineSnapshot(`
+      "((1 100) (2 200) (3 300) (4 400) (5 500) (6 600) (7 700) (8 800) (9 900) (10 1000) (11 1100) (12 1200) (13 1300) (14 1400) (15 1500) (16 1600) (17 1700) (18 1800) (19 1900) (20 2000))
+      "
+    `);
 
     const e2 = defaultEntries.map((p): readonly [number, number] =>
       p[0] === 10 ? [10, 999] : p,
     );
     print(intMapSexp(e2));
-    const diffOut = capture.read();
-    expect(diffOut).toContain("=== DIFF HUNK ===");
-    expect(diffOut).toContain("(10 1000)");
-    expect(diffOut).toContain("(10 999)");
+    expect(capture.read()).toMatchInlineSnapshot(`
+      "=== DIFF HUNK ===
+      -|((1 100) (2 200) (3 300) (4 400) (5 500) (6 600) (7 700) (8 800) (9 900) (10 1000) (11 1100) (12 1200) (13 1300) (14 1400) (15 1500) (16 1600) (17 1700) (18 1800) (19 1900) (20 2000))
+      +|((1 100) (2 200) (3 300) (4 400) (5 500) (6 600) (7 700) (8 800) (9 900) (10 999) (11 1100) (12 1200) (13 1300) (14 1400) (15 1500) (16 1600) (17 1700) (18 1800) (19 1900) (20 2000))
+      "
+    `);
   });
 
   it("passing null/undefined as [initial] delays the first print", () => {
@@ -303,9 +307,10 @@ describe("diffPrinterS", () => {
 
     const m1 = intMapSexp(defaultEntries);
     print(m1);
-    const seedOut = capture.read();
-    expect(seedOut.endsWith("\n")).toBe(true);
-    expect(seedOut).toContain("(1 100)");
+    expect(capture.read()).toMatchInlineSnapshot(`
+      "((1 100) (2 200) (3 300) (4 400) (5 500) (6 600) (7 700) (8 800) (9 900) (10 1000) (11 1100) (12 1200) (13 1300) (14 1400) (15 1500) (16 1600) (17 1700) (18 1800) (19 1900) (20 2000))
+      "
+    `);
   });
 });
 
@@ -335,19 +340,28 @@ describe("patdiffS (pure)", () => {
   });
 
   it("returns the diff for differing sexps", () => {
-    const result = patdiffS({}, sexp1, sexp2);
-    expect(result).not.toBe("");
-    expect(result).toContain("=== DIFF HUNK ===");
+    expect(patdiffS({}, sexp1, sexp2)).toMatchInlineSnapshot(`
+      "=== DIFF HUNK ===
+      -|(Node (left Leaf) (key one) (right (Node (left Leaf) (key two) (right (Node (left Leaf) (key three) (right Leaf))))))
+      +|(Node (left (Node (left (Node (left Leaf) (key one) (right Leaf))) (key two) (right Leaf))) (key three) (right Leaf))"
+    `);
   });
 });
 
 describe("locationStyle default", () => {
   it("defaults to Separator (=== DIFF HUNK ===)", () => {
-    expect(patdiff({}, "cat", "dog")).toContain("=== DIFF HUNK ===");
+    expect(patdiff({}, "cat", "dog")).toMatchInlineSnapshot(`
+      "=== DIFF HUNK ===
+      -|cat
+      +|dog"
+    `);
   });
 
   it("can be overridden", () => {
-    const result = patdiff({ locationStyle: "Diff" }, "cat", "dog");
-    expect(result).toContain("-1,1 +1,1");
+    expect(patdiff({ locationStyle: "Diff" }, "cat", "dog")).toMatchInlineSnapshot(`
+      "-1,1 +1,1
+      -|cat
+      +|dog"
+    `);
   });
 });

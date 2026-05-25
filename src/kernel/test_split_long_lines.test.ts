@@ -7,7 +7,6 @@
 
 import { describe, expect, it } from "vitest";
 import { strip } from "../shared/string_util.js";
-import * as Configuration from "./configuration.js";
 import * as Format from "./format.js";
 import {
   defaultContext,

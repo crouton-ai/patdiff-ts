@@ -7,7 +7,6 @@ export type FlagSpec =
   | { readonly kind: "int" }
   | { readonly kind: "bool" }
   | { readonly kind: "string" }
-  | { readonly kind: "float" }
   // [listed]: accumulates each occurrence.
   | { readonly kind: "stringList" };
 
@@ -20,7 +19,7 @@ export type FlagDef = {
 export type ParseResult = {
   /** Map from canonical flag name to:
    *   - boolean for [noArg]
-   *   - number for [int]/[float]
+   *   - number for [int]
    *   - string for [string]
    *   - string[] for [stringList]
    *   - "true"|"false" parsed to boolean for [bool]
@@ -34,7 +33,6 @@ export type FlagValue =
   | { readonly kind: "int"; readonly value: number }
   | { readonly kind: "bool"; readonly value: boolean }
   | { readonly kind: "string"; readonly value: string }
-  | { readonly kind: "float"; readonly value: number }
   | { readonly kind: "stringList"; readonly value: readonly string[] };
 
 // OCaml [Command] also accepts a leading [--] form for [-foo].
@@ -48,14 +46,6 @@ const parseInt10 = (s: string): number => {
     throw new Error(`Expected integer, got: ${s}`);
   }
   return Number.parseInt(s, 10);
-};
-
-const parseFloat10 = (s: string): number => {
-  const n = Number(s);
-  if (!Number.isFinite(n)) {
-    throw new Error(`Expected number, got: ${s}`);
-  }
-  return n;
 };
 
 const parseBool = (s: string): boolean => {
@@ -128,10 +118,6 @@ export const parseArgs = (
         flags.set(def.name, { kind: "int", value: parseInt10(take()) });
         break;
       }
-      case "float": {
-        flags.set(def.name, { kind: "float", value: parseFloat10(take()) });
-        break;
-      }
       case "bool": {
         flags.set(def.name, { kind: "bool", value: parseBool(take()) });
         break;
@@ -166,13 +152,6 @@ export const getInt = (res: ParseResult, name: string): number | undefined => {
   const v = res.flags.get(name);
   if (v === undefined) return undefined;
   if (v.kind !== "int") throw new Error(`Flag ${name}: expected int`);
-  return v.value;
-};
-
-export const getFloat = (res: ParseResult, name: string): number | undefined => {
-  const v = res.flags.get(name);
-  if (v === undefined) return undefined;
-  if (v.kind !== "float") throw new Error(`Flag ${name}: expected float`);
   return v.value;
 };
 

@@ -85,17 +85,14 @@ const parseCsi = (cur: Cursor): Element[] => {
   const next = cur.peek();
   if (next !== undefined && isCsiFinalByte(next)) {
     cur.advance(1);
-    return [
-      Ansi.ofCsi(params, next, privatePrefix) as Element,
-    ];
+    return [Ansi.ofCsi(params, next, privatePrefix)];
   }
   const paramsCombined =
     privatePrefix !== undefined ? `${privatePrefix}${params}` : params;
-  const elements: Element[] = [
-    { kind: "Unknown", value: UnknownEsc.Fe("[") } as Element,
+  return [
+    { kind: "Unknown", value: UnknownEsc.Fe("[") },
     ...textOfTrailing(paramsCombined + intermediate),
   ];
-  return elements;
 };
 
 const isOscTerminator = (c: string): boolean => c === ESC || c === BEL;
@@ -107,24 +104,24 @@ const parseOsc = (cur: Cursor): Element[] => {
   if (next === BEL) {
     cur.advance(1);
     const hl = oscHyperlinkOfPayload(payload);
-    if (hl !== undefined) return [{ kind: "Hyperlink", hyperlink: hl } as Element];
-    return [Ansi.ofOscPayload(payload) as Element];
+    if (hl !== undefined) return [{ kind: "Hyperlink", hyperlink: hl }];
+    return [Ansi.ofOscPayload(payload)];
   }
   if (next !== undefined) {
     // Must be ESC
     if (cur.available() >= 2 && cur.peekString(2) === "\x1b\\") {
       cur.advance(2);
       const hl = oscHyperlinkOfPayload(payload);
-      if (hl !== undefined) return [{ kind: "Hyperlink", hyperlink: hl } as Element];
-      return [Ansi.ofOscPayload(payload) as Element];
+      if (hl !== undefined) return [{ kind: "Hyperlink", hyperlink: hl }];
+      return [Ansi.ofOscPayload(payload)];
     }
     return [
-      { kind: "Unknown", value: UnknownEsc.Fe("]") } as Element,
+      { kind: "Unknown", value: UnknownEsc.Fe("]") },
       ...textOfTrailing(payload),
     ];
   }
   return [
-    { kind: "Unknown", value: UnknownEsc.Fe("]") } as Element,
+    { kind: "Unknown", value: UnknownEsc.Fe("]") },
     ...textOfTrailing(payload),
   ];
 };
@@ -132,16 +129,16 @@ const parseOsc = (cur: Cursor): Element[] => {
 const parseOtherEscape = (cur: Cursor): Element[] => {
   const next = cur.peek();
   if (next === undefined || next === ESC) {
-    return [{ kind: "Unknown", value: UnknownEsc.Incomplete } as Element];
+    return [{ kind: "Unknown", value: UnknownEsc.Incomplete }];
   }
   const escaped = next;
   if (isFeByte(escaped)) {
     cur.advance(1);
-    return [{ kind: "Unknown", value: UnknownEsc.Fe(escaped) } as Element];
+    return [{ kind: "Unknown", value: UnknownEsc.Fe(escaped) }];
   }
   if (isFpByte(escaped)) {
     cur.advance(1);
-    return [{ kind: "Unknown", value: UnknownEsc.Fp(escaped) } as Element];
+    return [{ kind: "Unknown", value: UnknownEsc.Fp(escaped) }];
   }
   if (isCsiIntermediateByte(escaped)) {
     const intermediates = cur.takeWhile(isCsiIntermediateByte);
@@ -149,22 +146,22 @@ const parseOtherEscape = (cur: Cursor): Element[] => {
     if (final !== undefined && isNfFinalByte(final)) {
       cur.advance(1);
       return [
-        { kind: "Unknown", value: UnknownEsc.Nf(intermediates + final) } as Element,
+        { kind: "Unknown", value: UnknownEsc.Nf(intermediates + final) },
       ];
     }
     return [
-      { kind: "Unknown", value: UnknownEsc.Incomplete } as Element,
+      { kind: "Unknown", value: UnknownEsc.Incomplete },
       ...textOfTrailing(intermediates),
     ];
   }
-  return [{ kind: "Unknown", value: UnknownEsc.Incomplete } as Element];
+  return [{ kind: "Unknown", value: UnknownEsc.Incomplete }];
 };
 
 const parseEscapeSequence = (cur: Cursor): Element[] => {
   // Already consumed ESC before entry
   const next = cur.peek();
   if (next === undefined) {
-    return [{ kind: "Unknown", value: UnknownEsc.Incomplete } as Element];
+    return [{ kind: "Unknown", value: UnknownEsc.Incomplete }];
   }
   if (next === "[") {
     cur.advance(1);
@@ -183,7 +180,7 @@ const parsePlainText = (cur: Cursor): Element[] => {
     cur.pos += 1;
   }
   const s = cur.src.slice(start, cur.pos);
-  return [{ kind: "Text", text: Text.ofString(s) } as Element];
+  return [{ kind: "Text", text: Text.ofString(s) }];
 };
 
 export const parse = (s: string): TextWithAnsi => {

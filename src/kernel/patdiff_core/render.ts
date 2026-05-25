@@ -7,7 +7,7 @@ import type { FileName } from "../file_name.js";
 import * as Format from "../format.js";
 import type { Hunks } from "../hunks.js";
 import { iter_ as hunksIter } from "../hunks.js";
-import type { Output, S as OutputS } from "../output.js";
+import type { S as OutputS } from "../output.js";
 
 const formatRange = (args: {
   readonly rules: Format.Rules;
@@ -79,7 +79,6 @@ const rangesToStrings = (args: {
 
 export const buildUnified = (args: {
   readonly rules: Format.Rules;
-  readonly output: Output;
   readonly outputImpl: OutputS;
   readonly hunks: Hunks;
 }): readonly (readonly string[])[] => {
@@ -107,7 +106,6 @@ export const printUnified = (args: {
   readonly printGlobalHeader: boolean;
   readonly fileNames: readonly [FileName, FileName];
   readonly rules: Format.Rules;
-  readonly output: Output;
   readonly outputImpl: OutputS;
   readonly print: (s: string) => void;
   readonly locationStyle: Format.LocationStyle;

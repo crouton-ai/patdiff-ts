@@ -1,11 +1,4 @@
 export {
-  compareLex,
-  compareNumbers,
-  compareStrings,
-  type Comparator,
-} from "./compare.js";
-
-export {
   bind,
   err,
   isErr,
@@ -25,19 +18,6 @@ export {
   strip,
   containsOnlyWhitespace,
 } from "./string_util.js";
-
-export {
-  arrayEquals,
-  drop,
-  groupBy,
-  last,
-  partition,
-  range,
-  splitAt,
-  take,
-  unzip,
-  zip,
-} from "./array_util.js";
 
 export { Percent } from "./percent.js";
 

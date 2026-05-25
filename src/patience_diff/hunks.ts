@@ -1,7 +1,7 @@
 import { Hunk } from "./hunk.js";
 import { Range } from "./range.js";
 
-export type Hunks<T> = Hunk<T>[];
+export type Hunks<T> = readonly Hunk<T>[];
 
 export const Hunks = {
   concatMapRanges<T, U>(

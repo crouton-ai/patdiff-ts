@@ -8,8 +8,8 @@
   },
   "exports": {
     ".": {
-      "types": "./dist/patdiff.d.ts",
-      "import": "./dist/patdiff.js"
+      "types": "./dist/lib/patdiff.d.ts",
+      "import": "./dist/lib/patdiff.js"
     },
     "./kernel": {
       "types": "./dist/kernel/patdiff_kernel.d.ts",
@@ -22,6 +22,10 @@
     "./ansi-text": {
       "types": "./dist/ansi_text/ansi_text.d.ts",
       "import": "./dist/ansi_text/ansi_text.js"
+    },
+    "./expect-test": {
+      "types": "./dist/expect_test_patdiff/expect_test_patdiff.d.ts",
+      "import": "./dist/expect_test_patdiff/expect_test_patdiff.js"
     }
   },
   "bin": {
