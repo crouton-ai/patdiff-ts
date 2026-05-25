@@ -1,3 +1,10 @@
+/** Translation of OCaml [test_split_long_lines.ml].
+ *
+ *  Acceptable drift from OCaml ground truth: the [printHunksSexp] output is a
+ *  single-line, machine-readable sexp instead of OCaml's pretty-printed
+ *  [Sexp.to_string_hum] form. The sexp values are structurally identical;
+ *  only the line wrapping/indentation differs. */
+
 import { describe, expect, it } from "vitest";
 import { strip } from "../shared/string_util.js";
 import * as Configuration from "./configuration.js";

@@ -25,7 +25,8 @@
     }
   },
   "bin": {
-    "patdiff": "./dist/bin/main.js"
+    "patdiff": "./dist/bin/main.js",
+    "patdiff-git-wrapper": "./dist/bin/patdiff-git-wrapper"
   },
   "files": [
     "dist",
@@ -33,7 +34,7 @@
     "LICENSE"
   ],
   "scripts": {
-    "build": "tsc -p tsconfig.build.json",
+    "build": "tsc -p tsconfig.build.json && node scripts/postbuild.mjs",
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
     "test:watch": "vitest",

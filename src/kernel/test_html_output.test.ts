@@ -1,3 +1,11 @@
+/** Translation of OCaml [test_html_output.ml].
+ *
+ *  Acceptable drift from OCaml ground truth: the separator line between the hunk
+ *  header and the first content line contains the two-space [line_same] prefix
+ *  ("  "). The OCaml [%expect] block displays it as a blank line because
+ *  ppx_expect's diff is whitespace-insensitive per line. Both implementations
+ *  emit the literal "  " bytes; the snapshot here preserves them faithfully. */
+
 import { describe, expect, it } from "vitest";
 import type { DiffInput } from "./diff_input.js";
 import { withoutUnix } from "./patdiff_core.js";
