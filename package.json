@@ -1,0 +1,56 @@
+{
+  "name": "patdiff",
+  "version": "0.1.0",
+  "description": "Patience diffing in TypeScript - colored diffs with word-level refinement",
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "exports": {
+    ".": {
+      "types": "./dist/patdiff.d.ts",
+      "import": "./dist/patdiff.js"
+    },
+    "./kernel": {
+      "types": "./dist/kernel/patdiff_kernel.d.ts",
+      "import": "./dist/kernel/patdiff_kernel.js"
+    },
+    "./patience-diff": {
+      "types": "./dist/patience_diff/patience_diff.d.ts",
+      "import": "./dist/patience_diff/patience_diff.js"
+    },
+    "./ansi-text": {
+      "types": "./dist/ansi_text/ansi_text.d.ts",
+      "import": "./dist/ansi_text/ansi_text.js"
+    }
+  },
+  "bin": {
+    "patdiff": "./dist/bin/main.js"
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "lint": "tsc --noEmit"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.0",
+    "tsx": "^4.19.0",
+    "typescript": "^5.7.0",
+    "vitest": "^3.0.0"
+  },
+  "license": "MIT",
+  "devEngines": {
+    "packageManager": {
+      "name": "pnpm",
+      "version": "^11.3.0",
+      "onFail": "download"
+    }
+  }
+}
