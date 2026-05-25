@@ -11,6 +11,7 @@ import * as HtmlOutput from "../html_output.js";
 import type { Hunks } from "../hunks.js";
 import type { Output, S as OutputS } from "../output.js";
 import * as ShouldKeepWhitespace from "../should_keep_whitespace.js";
+import * as SideBySide from "../side_by_side.js";
 import { splitLines } from "../../shared/string_util.js";
 import { ok, type OrError } from "../../shared/result.js";
 import type {
@@ -38,10 +39,6 @@ const explodedTokenOf = (t: WordOrNewline): ExplodedToken =>
   t.kind === "newline"
     ? { kind: "Newline", count: t.count, trailer: t.trailer }
     : { kind: "Word", value: t.value };
-
-const sideBySideTODO = (): never => {
-  throw new Error("buildSideBySide / printSideBySide is not yet implemented (Phase 3b)");
-};
 
 /** Construct a [PatdiffCoreS] implementation given the output-backend factory and the
  *  console-width detector. */
@@ -117,7 +114,20 @@ export const make = (impls: OutputImpls): PatdiffCoreS => {
       hunks: args.hunks,
     });
 
-  const buildSideBySide: PatdiffCoreS["buildSideBySide"] = (_args) => sideBySideTODO();
+  const buildSideBySide: PatdiffCoreS["buildSideBySide"] = (args) =>
+    SideBySide.build({
+      ...(args.widthOverride !== undefined
+        ? { widthOverride: args.widthOverride }
+        : {}),
+      ...(args.includeLineNumbers !== undefined
+        ? { includeLineNumbers: args.includeLineNumbers }
+        : {}),
+      rules: args.rules,
+      wrapOrTruncate: args.wrapOrTruncate,
+      output: args.output,
+      outputImpl: impls.implementation(args.output),
+      hunks: args.hunks,
+    });
 
   const printUnified: PatdiffCoreS["printUnified"] = (args) => {
     const lines: string[] = [];
@@ -134,8 +144,20 @@ export const make = (impls: OutputImpls): PatdiffCoreS => {
     for (const l of lines) process.stdout.write(l + "\n");
   };
 
-  const printSideBySide: PatdiffCoreS["printSideBySide"] = (_args) =>
-    sideBySideTODO();
+  const printSideBySide: PatdiffCoreS["printSideBySide"] = (args) => {
+    SideBySide.print({
+      ...(args.widthOverride !== undefined
+        ? { widthOverride: args.widthOverride }
+        : {}),
+      fileNames: args.fileNames,
+      rules: args.rules,
+      wrapOrTruncate: args.wrapOrTruncate,
+      output: args.output,
+      outputImpl: impls.implementation(args.output),
+      print: (s) => process.stdout.write(s + "\n"),
+      hunks: args.hunks,
+    });
+  };
 
   const outputToString: PatdiffCoreS["outputToString"] = (args) => {
     const lines: string[] = [];
@@ -153,8 +175,19 @@ export const make = (impls: OutputImpls): PatdiffCoreS => {
   };
 
   const outputToStringSideBySide: PatdiffCoreS["outputToStringSideBySide"] = (
-    _args,
-  ) => sideBySideTODO();
+    args,
+  ) =>
+    SideBySide.outputToString({
+      ...(args.widthOverride !== undefined
+        ? { widthOverride: args.widthOverride }
+        : {}),
+      fileNames: args.fileNames,
+      rules: args.rules,
+      wrapOrTruncate: args.wrapOrTruncate,
+      output: args.output,
+      outputImpl: impls.implementation(args.output),
+      hunks: args.hunks,
+    });
 
   const patdiff: PatdiffCoreS["patdiff"] = (args) => {
     const context = args.context ?? Configuration.defaultContext;
